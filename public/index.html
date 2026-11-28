@@ -44,7 +44,7 @@
       <div class="wrap">
         <div class="mast-line">
           <span>Finanças pessoais · livre e de código aberto · desde 2009</span>
-          <span>Versão 4 em desenvolvimento · alpha 3</span>
+          <span>Versão 4 · release candidate</span>
         </div>
         <div class="mast-row">
           <a class="brand" href="/" aria-label="webBudget, início">
@@ -80,7 +80,7 @@
               <a class="btn" href="https://github.com/orgs/web-budget/projects/7">Acompanhar o desenvolvimento</a>
               <a class="link" href="https://github.com/web-budget/monorepo">Ver o código no GitHub ↗</a>
             </div>
-            <p class="status"><span>v4 em alpha</span><span>ainda sem release</span><span>Apache 2.0</span></p>
+            <p class="status"><span>v4 em release candidate</span><span>imagens no ghcr.io</span><span>Apache 2.0</span></p>
           </div>
 
           <figure class="folha" aria-label="Exemplo de um período financeiro">
@@ -139,8 +139,7 @@
                 <span class="etapa-num">Passo 2</span>
                 <h3>Lance o dia a dia.</h3>
                 <p>Registre receitas e despesas, deixe as contas fixas como recorrentes e acompanhe parcelas e faturas do cartão sem planilha paralela.</p>
-                <ul><li>Movimentos, transferências e extrato da carteira</li><li>Recorrentes e parcelados</li><li>Faturas de cartão</li></ul>
-                <div class="chips"><span class="chip wip">Em construção: importar fatura e extrato em OFX</span></div>
+                <ul><li>Movimentos, transferências e extrato da carteira</li><li>Recorrentes e parcelados</li><li>Faturas de cartão</li><li>Importação de fatura e extrato em OFX</li></ul>
               </div>
               <div>
                 <div class="peca">
@@ -189,7 +188,7 @@
                   </div>
                   <div class="legenda"><span><i class="c1"></i>Salário</span><span><i class="c3"></i>Outros</span><span><i class="c4"></i>Moradia</span><span><i class="c2"></i>Alimentação</span><span><i class="c5"></i>Cartões</span><span><i class="sobra"></i>Sobrou 1.087,65</span></div>
                 </div>
-                <p class="peca-legenda">Fluxo financeiro · exemplo</p>
+                <p class="peca-legenda">Visão geral · exemplo</p>
               </div>
             </li>
           </ol>
@@ -202,7 +201,7 @@
             <h2>Feito para rodar em casa, com cuidado de sistema sério.</h2>
           </div>
           <dl class="ficha">
-            <div><dt>Hospedagem</dt><dd>Você roda no seu próprio servidor. Enquanto a v4 está em alpha, ela é compilada a partir do código-fonte; não há imagem pronta ainda.</dd></div>
+            <div><dt>Hospedagem</dt><dd>Você roda no seu próprio servidor, com as imagens Docker do ghcr.io e o compose do web-budget/docker.</dd></div>
             <div><dt>Usuários</dt><dd>Várias pessoas na mesma instância, com permissões por área: Dashboards, Financeiro, Cadastros e Configurações. Quem se cadastra sozinho espera a aprovação do administrador.</dd></div>
             <div><dt>Segurança</dt><dd>Verificação em dois fatores com aplicativo autenticador, obrigatória por padrão, dispositivos confiáveis por 30 dias e login com Google opcional.</dd></div>
             <div><dt>Idiomas</dt><dd>Português do Brasil e inglês, na interface e nos e-mails. O dinheiro é sempre em reais.</dd></div>
@@ -221,18 +220,19 @@
             <div class="links-andamento">
               <a class="btn" href="https://github.com/orgs/web-budget/projects/7">Abrir o quadro do projeto</a>
               <a class="link" href="https://github.com/web-budget/monorepo/milestones">Milestones ↗</a>
+              <a class="link" href="https://github.com/web-budget/monorepo/wiki/Instalacao-com-Docker">Instalação com Docker ↗</a>
               <a class="link" href="https://github.com/web-budget/monorepo/wiki/Compilar-do-codigo-fonte">Compilar a partir do código ↗</a>
             </div>
           </div>
           <div class="quadro">
-            <div class="quadro-head"><span>Na fila da alpha 3</span><span>atualizado em 26/11/2026</span></div>
+            <div class="quadro-head"><span>Entrou na v4.0.0-rc1</span><span>atualizado em 28/11/2026</span></div>
             <ol>
-              <li><a href="https://github.com/web-budget/monorepo/issues/160">Importar fatura e extrato em OFX</a></li>
+              <li><a href="https://github.com/web-budget/monorepo/issues/160">Importação de fatura e extrato em OFX</a></li>
               <li><a href="https://github.com/web-budget/monorepo/issues/337">Dashboards em três visões</a></li>
               <li><a href="https://github.com/web-budget/monorepo/issues/335">Conciliação de carteira</a></li>
-              <li><a href="https://github.com/web-budget/monorepo/issues/336">Cadastro inicial 50/30/20</a></li>
-              <li><a href="https://github.com/web-budget/monorepo/issues/332">Despesas extraordinárias</a></li>
-              <li><a href="https://github.com/web-budget/monorepo/issues/333">Reembolsos e despesas divididas</a></li>
+              <li><a href="https://github.com/web-budget/monorepo/issues/345">Cofrinhos</a></li>
+              <li><a href="https://github.com/web-budget/monorepo/issues/451">E-mail configurado pela tela</a></li>
+              <li><a href="https://github.com/web-budget/monorepo/issues/417">Imagens Docker no ghcr.io</a></li>
             </ol>
           </div>
         </div>
@@ -247,7 +247,7 @@
             <li><span class="ano">2009–2010</span><h3>As primeiras ideias</h3><p>Um projeto pequeno, pensado para rodar a partir de um pendrive e dar conta do controle financeiro básico.</p></li>
             <li><span class="ano">2011–2013</span><h3>Virou rotina</h3><p>O uso diário pediu uma versão web.</p></li>
             <li><span class="ano">2013–2014</span><h3>Nasce a versão 2</h3><p>Suporte à web e um layout simples.</p></li>
-            <li><span class="ano">2016</span><h3>Versão 3</h3><p>Visual novo, mais estabilidade e novas funcionalidades. É a versão estável até hoje.</p></li>
+            <li><span class="ano">2016</span><h3>Versão 3</h3><p>Visual novo, mais estabilidade e novas funcionalidades. Continua no repositório arthurgregorio/web-budget.</p></li>
             <li class="agora"><span class="ano">2021–hoje</span><h3><span class="marker">Versão 4</span></h3><p>Reescrita do zero com tecnologias novas, em desenvolvimento aberto no GitHub.</p></li>
           </ol>
         </div>
@@ -263,7 +263,7 @@
           <div class="contribuir-links">
             <a class="link" href="https://github.com/web-budget/monorepo/wiki/Contribuindo">Como contribuir ↗</a>
             <a class="link" href="https://github.com/web-budget/monorepo/wiki">Documentação na wiki ↗</a>
-            <a class="link" href="https://github.com/arthurgregorio/web-budget">Versão 3, a estável ↗</a>
+            <a class="link" href="https://github.com/arthurgregorio/web-budget">Versão 3 ↗</a>
           </div>
         </div>
       </section>
