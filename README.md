@@ -28,7 +28,9 @@ Depois é só abrir http://localhost:8000.
 
 ## Deploy
 
-O workflow [`pages.yml`](.github/workflows/pages.yml) publica a pasta `public/` no GitHub Pages a cada push na `main`, ou manualmente por `workflow_dispatch`. Em outras branches ele não roda.
+O workflow [`pages.yml`](.github/workflows/pages.yml) publica a pasta `public/` no GitHub Pages a cada push na `main`, uma vez por dia (para acompanhar uma release nova sem commit) e manualmente por `workflow_dispatch`. Em outras branches ele não roda.
+
+Antes do upload, o workflow lê a última release normal do monorepo (`releases/latest`, que ignora as prereleases) e preenche nos HTML os elementos marcados com `data-release`: `version` (a tag), `date` (o dia da publicação, no fuso de São Paulo) e `notes` (o `href` das notas da release). O texto que fica no código é só o que aparece numa cópia local; ninguém edita a versão à mão. A busca acontece no deploy, nunca no navegador do visitante.
 
 O domínio webbudget.com.br e o HTTPS obrigatório estão configurados nas configurações do Pages do repositório.
 
