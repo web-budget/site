@@ -1,0 +1,8 @@
+{
+  "name": "webbudget-site-tools",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "playwright-core": "^1.65.2"
+  }
+}

@@ -12,6 +12,8 @@ Tudo o que vai ao ar fica em `public/`:
 - `home.js`: botão "Copiar e-mail" da página inicial;
 - `assets/og-image.png`: imagem de compartilhamento (1200×630), gerada de `tools/og-image.html`;
 - `assets/fonts/`: IBM Plex Sans e IBM Plex Mono em `woff2`, com a licença OFL;
+- `img/telas/`: capturas da demonstração em WebP, nos temas claro e escuro;
+- `media/`: o vídeo de apresentação da v4 (`webbudget-v4.mp4`) e a capa dele;
 - `favicon.svg` e `apple-touch-icon.png`: a marca do webBudget.
 
 O site não usa analytics, cookies nem serviços de terceiros: fontes, marca e scripts saem do próprio domínio.
@@ -49,3 +51,7 @@ O código do site segue a licença do repositório ([LICENSE](LICENSE)). As font
 ```sh
 chrome --headless=new --hide-scrollbars --force-device-scale-factor=1 --window-size=1200,630 --virtual-time-budget=3000 --screenshot=public/assets/og-image.png tools/og-image.html
 ```
+
+## Capturas das telas
+
+As imagens de `public/img/telas/` saem da demonstração em https://demo.webbudget.com.br, nos temas claro e escuro, pelo `tools/capturas.mjs`. Para regerar, com o Chrome instalado e o `ffmpeg` no `PATH`, rode `cd tools && npm install && node capturas.mjs` (o caminho do Chrome pode vir em `CHROME_PATH`).
