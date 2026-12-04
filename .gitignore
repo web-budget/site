@@ -1,3 +1,5 @@
 .idea
 unused
 bootstrap-reference.html
+tools/node_modules/
+tools/screenshots-png/
