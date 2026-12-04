@@ -1,6 +1,6 @@
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, rmSync } from 'node:fs';
-import { dirname, join, resolve } from 'node:path';
+import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright-core';
 
@@ -9,7 +9,7 @@ const CHROME = process.env.CHROME_PATH ?? 'C:/Program Files/Google/Chrome/Applic
 const SETTLE_MS = 700;
 
 const toolsDir = dirname(fileURLToPath(import.meta.url));
-const pngDir = join(toolsDir, 'capturas-png');
+const pngDir = join(toolsDir, 'screenshots-png');
 const webpDir = resolve(toolsDir, '..', 'public', 'img', 'telas');
 
 const devices = {
@@ -26,7 +26,7 @@ const screens = [
   { file: 'fatura', device: 'desktop', open: openInvoiceWithPurchases, ready: 'Subtotais' },
   { file: 'importacao', device: 'desktop', open: openImportUnderReview, ready: 'Tudo resolvido' },
   { file: 'saldos', device: 'desktop', open: route('financial/balances'), ready: 'Reserva Financeira' },
-  { file: 'fechamento', device: 'desktop', open: route('financial/closing'), ready: 'Pendências' },
+  { file: 'fechamento', device: 'desktop', open: route('financial/closing'), ready: 'Conta de água' },
   { file: 'celular', device: 'mobile', open: route('financial/movements'), ready: 'Conta de água' },
 ];
 
@@ -38,7 +38,10 @@ async function openInvoiceWithPurchases(page) {
   await page.goto(DEMO + 'financial/invoices?period=all', { waitUntil: 'networkidle' });
   const rows = page.locator('main tbody tr');
   await rows.first().waitFor();
-  const purchases = await rows.locator('td:nth-child(3)').allInnerTexts();
+  const headers = await page.locator('main thead th').allInnerTexts();
+  const purchasesColumn = headers.findIndex((text) => /compras/i.test(text)) + 1;
+  if (purchasesColumn < 1) throw new Error('Coluna de compras não encontrada na lista de faturas');
+  const purchases = await rows.locator(`td:nth-child(${purchasesColumn})`).allInnerTexts();
   const index = purchases.findIndex((text) => Number(text.trim()) > 0);
   if (index < 0) throw new Error('Nenhuma fatura com compras na demo');
   await rows.nth(index).getByRole('link').first().click();
@@ -77,7 +80,7 @@ async function capture(page, screen, theme) {
 }
 
 function toWebp(png, outputWidth) {
-  const webp = join(webpDir, png.split(/[\\/]/).pop().replace(/\.png$/, '.webp'));
+  const webp = join(webpDir, basename(png, '.png') + '.webp');
   execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', png, '-vf', `scale=${outputWidth}:-1:flags=lanczos`, '-c:v', 'libwebp', '-quality', '80', webp]);
   return webp;
 }
