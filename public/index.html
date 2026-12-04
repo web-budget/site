@@ -57,6 +57,7 @@
           </a>
           <nav class="mast-nav" aria-label="Principal">
             <a href="/#como-funciona">Como funciona</a>
+            <a href="/#telas">Telas</a>
             <a href="/#recursos">Recursos</a>
             <a href="/#andamento">Andamento</a>
             <a href="/#historia">História</a>
@@ -77,7 +78,8 @@
             <h1>Suas finanças, <span class="marker">período a período.</span></h1>
             <p class="lede">O webBudget é um sistema <strong>livre e de código aberto</strong> para controlar o dinheiro da casa: carteiras, cartões, centros de custo e os movimentos do dia a dia, fechados mês a mês para você ver o resultado.</p>
             <div class="actions">
-              <a class="btn" href="https://github.com/orgs/web-budget/projects/7">Acompanhar o desenvolvimento</a>
+              <a class="btn" href="https://demo.webbudget.com.br">Ver a demonstração <span aria-hidden="true">↗</span></a>
+              <a class="link" href="#video">Ver o vídeo · 1 min</a>
               <a class="link" href="https://github.com/web-budget/monorepo">Ver o código no GitHub ↗</a>
             </div>
             <p class="status"><span><a data-release="notes" href="https://github.com/web-budget/monorepo/releases/latest"><span data-release="version">v4.0.0</span></a> (<span data-release="date">dd/mm/aaaa</span>)</span><span>imagens no ghcr.io</span><span>Apache 2.0</span></p>
@@ -100,6 +102,20 @@
               </tbody>
             </table>
             <figcaption class="folha-foot"><span>Dados de exemplo</span><span>Fecha em 30/11</span></figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="section" id="video">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>Um período inteiro, em um minuto.</h2>
+            <p>Do planejamento ao fechamento, com os dados da demonstração.</p>
+          </div>
+          <figure class="video-quadro">
+            <video controls preload="none" poster="/media/webbudget-v4.jpg" width="1920" height="1080" aria-label="Vídeo de apresentação do webBudget">
+              <source src="/media/webbudget-v4.mp4" type="video/mp4" />
+            </video>
           </figure>
         </div>
       </section>
@@ -195,6 +211,40 @@
         </div>
       </section>
 
+      <section class="section telas" id="telas">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>As telas da versão 4.</h2>
+            <p>Capturas da demonstração, com dados fictícios.</p>
+          </div>
+
+          <div class="galeria-abas">
+            <div class="abas-lista" role="tablist" aria-label="Telas" aria-orientation="vertical"></div>
+            <div class="abas-painel" role="tabpanel" id="abas-painel"></div>
+          </div>
+
+          <div class="demo-chamada">
+            <p><strong>Tudo isso está aberto na demonstração.</strong> <span class="muted">Lance, importe e feche um período sem instalar nada.</span></p>
+            <a class="btn" href="https://demo.webbudget.com.br">Ver a demonstração <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </section>
+
+      <dialog class="ampliada" aria-label="Tela ampliada">
+        <figure>
+          <div class="ampliada-img"></div>
+          <figcaption>
+            <span class="ampliada-titulo"></span>
+            <span class="ampliada-nav">
+              <span class="num ampliada-contador"></span>
+              <button type="button" data-ampliada="-1" aria-label="Tela anterior"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+              <button type="button" data-ampliada="1" aria-label="Próxima tela"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+              <button type="button" data-ampliada="fechar" aria-label="Fechar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+            </span>
+          </figcaption>
+        </figure>
+      </dialog>
+
       <section class="section" id="recursos">
         <div class="wrap">
           <div class="section-head">
@@ -277,5 +327,6 @@
     </footer>
 
     <script src="/home.js" defer></script>
+    <script src="/galeria.js" defer></script>
   </body>
 </html>

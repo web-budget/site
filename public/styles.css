@@ -1316,3 +1316,324 @@ a {
     padding-block: var(--space-2xl);
   }
 }
+
+/* ---------- Vídeo ---------- */
+.video-quadro {
+  margin: 0;
+  border: var(--rule-hair) solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+  padding: var(--space-xs);
+}
+
+.video-quadro video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: var(--muted);
+  border-radius: var(--radius-sm);
+}
+
+/* ---------- Telas: capturas nos temas claro e escuro ---------- */
+.cap {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border: var(--rule-hair) solid var(--border);
+  border-radius: var(--radius);
+  background: var(--muted);
+}
+
+.cap img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top left;
+}
+
+.cap .tema-escuro {
+  display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .cap .tema-claro {
+    display: none;
+  }
+
+  :root:not([data-theme='light']) .cap .tema-escuro {
+    display: block;
+  }
+}
+
+:root[data-theme='dark'] .cap .tema-claro {
+  display: none;
+}
+
+:root[data-theme='dark'] .cap .tema-escuro {
+  display: block;
+}
+
+.cap.celular {
+  aspect-ratio: 9 / 19.5;
+  height: 100%;
+  margin-inline: auto;
+}
+
+.cap-erro {
+  display: none;
+}
+
+.cap.falhou img {
+  display: none !important;
+}
+
+.cap.falhou .cap-erro {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  font-size: var(--text-sm);
+  color: var(--muted-foreground);
+}
+
+button.cap-btn {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: zoom-in;
+}
+
+button.cap-btn:hover .cap {
+  border-color: var(--input);
+}
+
+.cap-legenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-xs);
+  margin-top: var(--space-xs);
+  font-size: var(--text-sm);
+}
+
+.cap-legenda b {
+  font-weight: 600;
+}
+
+.cap-legenda span {
+  color: var(--muted-foreground);
+}
+
+/* ---------- Telas: galeria em abas ---------- */
+.galeria-abas {
+  display: grid;
+  grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+  gap: var(--space-xl);
+  align-items: start;
+}
+
+.abas-lista {
+  display: grid;
+  border-top: var(--rule-hair) solid var(--border);
+}
+
+.aba {
+  display: grid;
+  gap: 0.15rem;
+  padding: var(--space-xs) 0 var(--space-xs) var(--space-sm);
+  border: 0;
+  border-bottom: var(--rule-hair) solid var(--border);
+  border-left: var(--rule-thick) solid transparent;
+  background: none;
+  color: var(--muted-foreground);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.aba b {
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.aba small {
+  font-size: var(--text-xs);
+}
+
+.aba:hover {
+  background: var(--secondary);
+}
+
+.aba[aria-selected='true'] {
+  border-left-color: var(--primary);
+  background: var(--accent);
+}
+
+.abas-painel .g-celular .cap-btn {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 10;
+  background: var(--secondary);
+  border-radius: var(--radius);
+  padding: var(--space-md);
+}
+
+.abas-painel figure {
+  margin: 0;
+}
+
+/* ---------- Telas: chamada da demonstração ---------- */
+.demo-chamada {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md) var(--space-lg);
+  margin-top: var(--space-2xl);
+  padding-top: var(--space-lg);
+  border-top: var(--rule-hair) solid var(--border);
+}
+
+.demo-chamada p {
+  max-width: 46ch;
+  font-size: var(--text-lg);
+}
+
+.demo-chamada strong {
+  font-weight: 600;
+}
+
+/* ---------- Telas: tela ampliada ---------- */
+.ampliada {
+  width: min(96vw, 84rem);
+  max-height: 94vh;
+  padding: var(--space-sm);
+  border: var(--rule-hair) solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+  color: var(--foreground);
+}
+
+.ampliada::backdrop {
+  background: color-mix(in oklch, var(--foreground) 55%, transparent);
+}
+
+.ampliada figure {
+  margin: 0;
+}
+
+.ampliada .cap {
+  aspect-ratio: auto;
+  max-height: calc(94vh - 6rem);
+}
+
+.ampliada .cap img {
+  height: auto;
+  max-height: calc(94vh - 6rem);
+  object-fit: contain;
+}
+
+.ampliada .cap.celular {
+  aspect-ratio: 9 / 19.5;
+  height: calc(94vh - 6rem);
+  max-height: 48rem;
+  width: auto;
+}
+
+.ampliada figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xs);
+  margin-top: var(--space-sm);
+}
+
+.ampliada-nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2xs);
+}
+
+.ampliada-contador {
+  margin-right: var(--space-xs);
+  font-size: var(--text-xs);
+  color: var(--muted-foreground);
+}
+
+.ampliada-nav button {
+  display: inline-grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: var(--rule-hair) solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+  color: var(--foreground);
+  font: 500 var(--text-base) / 1 var(--font-mono);
+  cursor: pointer;
+}
+
+.ampliada-nav button:hover {
+  border-color: var(--input);
+}
+
+/* ---------- Topo: ações empilhadas ---------- */
+.hero .actions {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-sm);
+}
+
+/* ---------- Vídeo e telas: responsivo ---------- */
+@media (max-width: 60rem) {
+  .galeria-abas {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-md);
+  }
+
+  .abas-lista {
+    display: flex;
+    gap: var(--space-2xs);
+    overflow-x: auto;
+    border-top: 0;
+    padding-bottom: var(--space-2xs);
+    scrollbar-width: thin;
+  }
+
+  .aba {
+    flex: none;
+    padding: var(--space-2xs) var(--space-sm);
+    border: var(--rule-hair) solid var(--border);
+    border-radius: var(--radius);
+  }
+
+  .aba small {
+    display: none;
+  }
+
+  .aba[aria-selected='true'] {
+    border-color: var(--primary);
+  }
+}
+
+@media (max-width: 40rem) {
+  .demo-chamada .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .ampliada {
+    padding: var(--space-2xs);
+  }
+
+  .ampliada .cap.celular {
+    height: calc(94vh - 10rem);
+  }
+}
