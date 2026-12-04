@@ -50,9 +50,10 @@
     painel.setAttribute('aria-labelledby', abas[i].id);
     painel.innerHTML = figura(telas[i], i);
     if (foco) abas[i].focus({ preventScroll: true });
-    var a = abas[i];
-    if (a.offsetLeft < lista.scrollLeft) lista.scrollLeft = a.offsetLeft - lista.offsetLeft;
-    else if (a.offsetLeft + a.offsetWidth > lista.scrollLeft + lista.clientWidth) lista.scrollLeft = a.offsetLeft + a.offsetWidth - lista.clientWidth - lista.offsetLeft;
+    var inicio = abas[i].offsetLeft - lista.offsetLeft;
+    var fim = inicio + abas[i].offsetWidth;
+    if (inicio < lista.scrollLeft) lista.scrollLeft = inicio;
+    else if (fim > lista.scrollLeft + lista.clientWidth) lista.scrollLeft = fim - lista.clientWidth;
   }
 
   lista.addEventListener('click', function (e) {

@@ -10,6 +10,7 @@ Tudo o que vai ao ar fica em `public/`:
 - `styles.css`: tokens do Caderno verde (claro e escuro), fontes e estilos base;
 - `theme.js`: botão de tema, com a escolha salva em `localStorage` (chave `webbudget.site.theme`);
 - `home.js`: botão "Copiar e-mail" da página inicial;
+- `galeria.js`: galeria de telas em abas e tela ampliada da página inicial;
 - `assets/og-image.png`: imagem de compartilhamento (1200×630), gerada de `tools/og-image.html`;
 - `assets/fonts/`: IBM Plex Sans e IBM Plex Mono em `woff2`, com a licença OFL;
 - `img/telas/`: capturas da demonstração em WebP, nos temas claro e escuro;
