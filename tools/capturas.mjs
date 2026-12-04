@@ -7,6 +7,7 @@ import { chromium } from 'playwright-core';
 const DEMO = 'https://demo.webbudget.com.br/';
 const CHROME = process.env.CHROME_PATH ?? 'C:/Program Files/Google/Chrome/Application/chrome.exe';
 const SETTLE_MS = 700;
+const APP_FONTS = ['IBM Plex Sans Variable', 'IBM Plex Mono'];
 
 const toolsDir = dirname(fileURLToPath(import.meta.url));
 const pngDir = join(toolsDir, 'screenshots-png');
@@ -66,9 +67,18 @@ async function signIn(context) {
   return page;
 }
 
+async function waitForAppFonts(page, file) {
+  const loaded = await page.evaluate(async (families) => {
+    await document.fonts.ready;
+    return families.every((family) => [...document.fonts].some((face) => face.family.replaceAll('"', '') === family && face.status === 'loaded'));
+  }, APP_FONTS);
+  if (!loaded) throw new Error(`As fontes do app não carregaram em ${file}`);
+}
+
 async function capture(page, screen, theme) {
   await screen.open(page);
   await page.getByText(screen.ready).first().waitFor({ timeout: 20000 });
+  await waitForAppFonts(page, screen.file);
   await page.waitForTimeout(SETTLE_MS);
   const { width, height } = page.viewportSize();
   await page.mouse.move(width - 1, height - 1);
