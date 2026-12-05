@@ -45,9 +45,11 @@ jobs:
             -e "s#(data-release=\"version\">)[^<]*#\1${version}#g" \
             -e "s#(data-release=\"date\">)[^<]*#\1${date}#g" \
             -e "s#(data-release=\"notes\" href=\")[^\"]*#\1${notes}#g" \
+            -e "s#(\"softwareVersion\": \")[^\"]*#\1${version#v}#g" \
             public/*.html
           grep -q "data-release=\"version\">${version}<" public/index.html
           grep -q "data-release=\"date\">${date}<" public/index.html
+          grep -q "\"softwareVersion\": \"${version#v}\"" public/index.html
           echo "site filled in with $version from $date"
 
       - name: Setup Pages
