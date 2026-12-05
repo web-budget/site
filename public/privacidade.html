@@ -6,7 +6,7 @@
     <title>Política de Privacidade · webBudget</title>
     <meta
       name="description"
-      content="O site do webBudget não usa cookies nem analytics. O botão de tema guarda a escolha só no seu navegador, e o projeto não recebe os dados das instalações do webBudget."
+      content="O site do webBudget só mede as visitas com o Google Analytics se você permitir. O tema escolhido fica só no seu navegador, e o projeto não recebe os dados das instalações do webBudget."
     />
     <link rel="canonical" href="https://webbudget.com.br/privacidade.html" />
 
@@ -17,7 +17,7 @@
     <meta property="og:title" content="Política de Privacidade · webBudget" />
     <meta
       property="og:description"
-      content="Sem cookies, sem analytics e sem serviços de terceiros: o que o site do webBudget faz com os seus dados."
+      content="O que o site do webBudget faz com os seus dados: métricas de acesso só com a sua permissão e nenhum dado das instalações."
     />
     <meta property="og:image" content="https://webbudget.com.br/assets/og-image.png" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -26,6 +26,7 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="stylesheet" href="/styles.css" />
     <script src="/theme.js"></script>
+    <script src="/consent.js"></script>
   </head>
   <body>
     <header class="mast">
@@ -58,30 +59,71 @@
       </div>
     </header>
 
+    <div class="wrap">
+      <section class="consent" id="consent" aria-labelledby="consentTitulo" tabindex="-1">
+        <div class="consent-topo">
+          <h2 class="consent-titulo" id="consentTitulo">Cookies</h2>
+          <button type="button" class="consent-fechar" data-consent-fechar aria-label="Fechar">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+          </button>
+        </div>
+        <p class="consent-txt">Com a sua permissão, o site usa o Google Analytics para contar as visitas. <a class="link" href="/privacidade.html">Política de Privacidade</a></p>
+        <div class="consent-acoes">
+          <button type="button" class="escolha" data-consent-escolha="denied" aria-pressed="false"><svg class="marca" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>Recusar</button>
+          <button type="button" class="escolha" data-consent-escolha="granted" aria-pressed="false"><svg class="marca" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>Aceitar</button>
+        </div>
+      </section>
+    </div>
+
     <main class="wrap legal-page" id="topo">
       <article class="legal">
         <a class="link back" href="/">← Página inicial</a>
         <h1>Política de Privacidade</h1>
-        <p class="legal-updated">Última atualização: 26 de novembro de 2026</p>
+        <p class="legal-updated">Última atualização: 5 de dezembro de 2026</p>
 
-        <p>Esta política explica o que o site do webBudget (<a href="https://webbudget.com.br">webbudget.com.br</a>) faz com os seus dados e o que acontece com os dados de quem instala o webBudget. Em resumo: o site não rastreia ninguém.</p>
+        <p>Esta política explica o que o site do webBudget (<a href="https://webbudget.com.br">webbudget.com.br</a>) faz com os seus dados e o que acontece com os dados de quem instala o webBudget. Em resumo: o site só mede as visitas com o Google Analytics se você aceitar, e os dados que você registra no webBudget instalado nunca chegam ao projeto.</p>
 
-        <h2 id="s1">1. Sem cookies e sem analytics</h2>
-        <p>O site não usa cookies, não usa ferramentas de análise (analytics), não exibe anúncios e não tem formulários. Por isso não há aviso de cookies. Fontes, marca e scripts saem do próprio domínio, sem requisições a serviços de terceiros.</p>
-        <p>Como qualquer site, ele é entregue pelo provedor de hospedagem, o GitHub Pages, que recebe o seu endereço IP e pode mantê-lo em registros técnicos, segundo a política do próprio GitHub.</p>
+        <h2 id="s1">1. Métricas de acesso com o Google Analytics</h2>
+        <p>Na primeira visita, o site pergunta se você aceita as métricas de acesso. Só depois do “Aceitar” ele carrega o Google Analytics 4, do Google. Antes da resposta, ou com o “Recusar”, nenhuma requisição sai do seu navegador para o Google.</p>
+        <p>Com o aceite, o Google Analytics registra as páginas que você abre, o site de onde você veio, os cliques em links que levam para fora do site, como a demonstração e o GitHub, e o play no vídeo da página inicial. Junto vão dados do navegador e do aparelho, como idioma, tamanho da tela e sistema operacional. O endereço IP serve para estimar a região da visita (país, estado e cidade) e não fica associado ao identificador do visitante.</p>
+        <p>A finalidade é saber quantas pessoas chegam ao site, de onde vêm e o que procuram, para decidir o que melhorar nele. Os indicadores do Google (Google Signals) e a personalização de anúncios ficam desligados, e os dados não são usados para publicidade.</p>
+        <p>O Google Analytics grava dois cookies no domínio do site:</p>
+        <table>
+          <thead>
+            <tr><th>Cookie</th><th>Para que serve</th><th>Duração</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>_ga</code></td><td>Distinguir um visitante de outro</td><td>12 meses</td></tr>
+            <tr><td><code>_ga_&lt;id&gt;</code></td><td>Manter o estado da visita</td><td>12 meses</td></tr>
+          </tbody>
+        </table>
+        <p>Os dados de cada visita, ligados ao cookie, ficam guardados por 2 meses no Google Analytics e depois são apagados. Depois disso sobram só os totais dos relatórios, como o número de visitas por página, sem ligação com nenhum visitante.</p>
+        <p>O Google atua como operador: trata esses dados em nome da Consusoft, controladora dos dados do site, segundo os termos de tratamento de dados do Google Analytics. Os servidores do Google ficam fora do Brasil, inclusive nos Estados Unidos, e essa transferência internacional se apoia nas cláusulas-padrão contratuais desses termos (art. 33, II, “b”, da Lei Geral de Proteção de Dados, LGPD).</p>
+        <p>Para mudar a escolha, use o link “Cookies” no rodapé de qualquer página, que reabre o aviso. Se você recusar depois de ter aceitado, o site apaga os cookies <code>_ga</code> e <code>_ga_&lt;id&gt;</code> e deixa de carregar o Google Analytics. A escolha vale por 12 meses; depois disso, ou se você limpar os dados do site, o aviso aparece de novo.</p>
+        <p>Como qualquer site, ele é entregue pelo provedor de hospedagem, o GitHub Pages, que recebe o seu endereço IP e pode mantê-lo em registros técnicos, segundo a política do próprio GitHub. Fora o Google Analytics, fontes, marca e scripts saem do próprio domínio, e o site não exibe anúncios nem tem formulários.</p>
 
-        <h2 id="s2">2. O botão de tema</h2>
-        <p>Se você trocar entre o tema claro e o escuro pelo botão do cabeçalho, a escolha fica salva no armazenamento local do seu navegador (<code>localStorage</code>, chave <code>webbudget.site.theme</code>). Ela nunca sai do navegador, e você a apaga limpando os dados do site.</p>
+        <h2 id="s2">2. O que fica guardado no seu navegador</h2>
+        <p>Duas escolhas suas ficam no armazenamento local do navegador (<code>localStorage</code>) e nunca saem dele:</p>
+        <table>
+          <thead>
+            <tr><th>Chave</th><th>O que guarda</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>webbudget.site.theme</code></td><td>O tema claro ou escuro escolhido no botão do cabeçalho</td></tr>
+            <tr><td><code>webbudget.site.consent</code></td><td>A sua resposta ao aviso de métricas, aceita ou recusada, e a data dela</td></tr>
+          </tbody>
+        </table>
+        <p>Você apaga as duas limpando os dados do site no navegador.</p>
 
         <h2 id="s3">3. O webBudget instalado por você</h2>
         <p>O webBudget é um software livre que cada pessoa instala e hospeda por conta própria. Quem instala é quem controla os dados que ficam nessa instalação: contas, carteiras, movimentos e tudo o mais que for registrado.</p>
         <p>O projeto webBudget não recebe nem guarda os dados dessas instalações. Recursos que dependem de serviços externos, como o login com o Google e o envio de e-mails, só funcionam se quem instalou os configurar, e a responsabilidade por eles é dessa pessoa.</p>
 
         <h2 id="s4">4. Seus direitos</h2>
-        <p>O projeto não mantém dados pessoais seus a partir do uso do site. Mesmo assim, se quiser exercer os direitos previstos no art. 18 da Lei Geral de Proteção de Dados (LGPD, Lei nº 13.709/2018) ou tirar uma dúvida, escreva para o contato abaixo. Você também pode apresentar reclamação à Autoridade Nacional de Proteção de Dados (ANPD).</p>
+        <p>Do uso do site, o projeto só tem acesso aos relatórios do Google Analytics descritos na seção 1. Se quiser exercer os direitos previstos no art. 18 da LGPD (Lei nº 13.709/2018) ou tirar uma dúvida, escreva para o contato abaixo. Você também pode apresentar reclamação à Autoridade Nacional de Proteção de Dados (ANPD).</p>
 
-        <h2 id="s5">5. Contato</h2>
-        <p>Dúvidas sobre esta política: <a href="mailto:contato@consusoft.com.br">contato@consusoft.com.br</a>.</p>
+        <h2 id="s5">5. Controlador e contato</h2>
+        <p>A controladora dos dados tratados pelo site é a Consusoft. Dúvidas sobre esta política e pedidos sobre os seus dados: <a href="mailto:contato@consusoft.com.br">contato@consusoft.com.br</a>.</p>
 
         <h2 id="s6">6. Alterações</h2>
         <p>Esta política pode ser atualizada. A data de “Última atualização” no topo da página indica a versão em vigor.</p>
@@ -93,7 +135,7 @@
     <footer class="colofao">
       <div class="wrap colofao-grid">
         <p>webBudget · sistema livre de finanças pessoais · distribuído sob a <a href="https://github.com/web-budget/monorepo/blob/main/LICENSE">Licença Apache 2.0</a> · código em <a href="https://github.com/web-budget">github.com/web-budget</a></p>
-        <p class="colofao-dir">composto em IBM Plex Sans e IBM Plex Mono, no estilo Caderno verde · publicado pelo GitHub Pages · <a href="/privacidade.html" aria-current="page">Privacidade</a> · <a href="/termos.html">Termos</a> · 2009–2026</p>
+        <p class="colofao-dir">composto em IBM Plex Sans e IBM Plex Mono, no estilo Caderno verde · publicado pelo GitHub Pages · <a href="/privacidade.html" aria-current="page">Privacidade</a> · <a href="/termos.html">Termos</a><span class="colofao-cookies-item" hidden> · <button type="button" class="colofao-cookies" id="abrirCookies" aria-controls="consent">Cookies</button></span> · 2009–2026</p>
       </div>
     </footer>
   </body>
