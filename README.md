@@ -9,6 +9,7 @@ Tudo o que vai ao ar fica em `public/`:
 - `index.html` e as demais páginas;
 - `styles.css`: tokens do Caderno verde (claro e escuro), fontes e estilos base;
 - `theme.js`: botão de tema, com a escolha salva em `localStorage` (chave `webbudget.site.theme`);
+- `consent.js`: aviso de cookies e carga do Google Analytics 4 só depois do consentimento, com a escolha salva em `localStorage` (chave `webbudget.site.consent`) e os eventos `video_play`, do vídeo da página inicial, e `demo_click`, dos links da demonstração;
 - `home.js`: botão "Copiar e-mail" da página inicial;
 - `galeria.js`: galeria de telas em abas e tela ampliada da página inicial;
 - `assets/og-image.png`: imagem de compartilhamento (1200×630), gerada de `tools/og-image.html`;
@@ -17,7 +18,7 @@ Tudo o que vai ao ar fica em `public/`:
 - `media/`: o vídeo de apresentação da v4 (`webbudget-v4.mp4`) e a capa dele;
 - `favicon.svg` e `apple-touch-icon.png`: a marca do webBudget.
 
-O site não usa analytics, cookies nem serviços de terceiros: fontes, marca e scripts saem do próprio domínio.
+O site só usa o Google Analytics 4 depois do consentimento de quem visita: o `consent.js` mostra o aviso, guarda a resposta e só então carrega o `gtag.js` do Google, com o ID de medição numa constante do próprio script. Fontes, marca e os demais scripts saem do próprio domínio. O que o site coleta e por quanto tempo está na Política de Privacidade (`privacidade.html`).
 
 ## Abrir localmente
 
