@@ -1,5 +1,5 @@
 (function () {
-  var MEASUREMENT_ID = 'G-94DRS4KRJS';
+  var MEASUREMENT_ID = 'G-VZFF1Q1BXJ';
   var STORAGE_KEY = 'webbudget.site.consent';
   var VALID_MONTHS = 12;
   var root = document.documentElement;
