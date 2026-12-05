@@ -26,6 +26,7 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="stylesheet" href="/styles.css" />
     <script src="/theme.js"></script>
+    <script src="/consent.js"></script>
   </head>
   <body>
     <header class="mast">
@@ -57,6 +58,22 @@
         <hr class="rule-double" aria-hidden="true" />
       </div>
     </header>
+
+    <div class="wrap">
+      <section class="consent" id="consent" aria-labelledby="consentTitulo" tabindex="-1">
+        <div class="consent-topo">
+          <h2 class="consent-titulo" id="consentTitulo">Cookies</h2>
+          <button type="button" class="consent-fechar" data-consent-fechar aria-label="Fechar">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+          </button>
+        </div>
+        <p class="consent-txt">Com a sua permissão, o site usa o Google Analytics para contar as visitas. <a class="link" href="/privacidade.html">Política de Privacidade</a></p>
+        <div class="consent-acoes">
+          <button type="button" class="escolha" data-consent-escolha="denied" aria-pressed="false"><svg class="marca" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>Recusar</button>
+          <button type="button" class="escolha" data-consent-escolha="granted" aria-pressed="false"><svg class="marca" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>Aceitar</button>
+        </div>
+      </section>
+    </div>
 
     <main class="wrap legal-page" id="topo">
       <article class="legal">
@@ -93,7 +110,7 @@
     <footer class="colofao">
       <div class="wrap colofao-grid">
         <p>webBudget · sistema livre de finanças pessoais · distribuído sob a <a href="https://github.com/web-budget/monorepo/blob/main/LICENSE">Licença Apache 2.0</a> · código em <a href="https://github.com/web-budget">github.com/web-budget</a></p>
-        <p class="colofao-dir">composto em IBM Plex Sans e IBM Plex Mono, no estilo Caderno verde · publicado pelo GitHub Pages · <a href="/privacidade.html" aria-current="page">Privacidade</a> · <a href="/termos.html">Termos</a> · 2009–2026</p>
+        <p class="colofao-dir">composto em IBM Plex Sans e IBM Plex Mono, no estilo Caderno verde · publicado pelo GitHub Pages · <a href="/privacidade.html" aria-current="page">Privacidade</a> · <a href="/termos.html">Termos</a><span class="colofao-cookies-item" hidden> · <button type="button" class="colofao-cookies" id="abrirCookies" aria-controls="consent">Cookies</button></span> · 2009–2026</p>
       </div>
     </footer>
   </body>
